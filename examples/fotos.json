@@ -1,0 +1,68 @@
+{
+  "actieboek": "fotos",
+  "versie": "0.1",
+  "app": "Foto's (Windows Photos)",
+  "beschrijving": "Vaste handelingen voor afbeeldingen bekijken. Een afbeelding openen gebeurt via de standaard-app (voor foto's is dat Foto's). Bewerken staat bewust niet in dit boek.",
+  "handelingen": [
+    {
+      "naam": "open_foto",
+      "beschrijving": "Open een afbeeldingsbestand in de standaard fotoviewer. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [
+        "bestand"
+      ],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "{bestand}"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 6
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "{bestand}"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_foto",
+      "beschrijving": "Sluit de fotoviewer waarin dit bestand openstaat. De elements-stap na alt+f4 is een wachtstap: zo controleert de rechter pas als het venster echt weg kan zijn.",
+      "variabelen": [
+        "bestand"
+      ],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "{bestand}"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    }
+  ]
+}

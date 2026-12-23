@@ -1,7 +1,7 @@
 {
   "actieboek": "verkenner",
   "app": "Windows Verkenner",
-  "beschrijving": "Vaste handelingen voor Verkenner. Verwijderen is destructief en vraagt altijd pre-actie-verificatie plus de operator's go per opdracht.",
+  "beschrijving": "Vaste handelingen voor Verkenner. Verwijderen is destructief en vraagt altijd pre-actie-verificatie plus de expliciete go van de gebruiker per opdracht.",
   "handelingen": [
     {
       "actions": [
@@ -21,7 +21,8 @@
       "stop_als": [],
       "variabelen": [
         "map"
-      ]
+      ],
+      "live_geverifieerd": false
     },
     {
       "actions": [
@@ -38,7 +39,7 @@
           "tool": "key"
         }
       ],
-      "beschrijving": "Verwijder één benoemd bestand. Alleen na pre-actie-dump (wat staat er geselecteerd) en met de expliciete go van de operator voor dit bestand.",
+      "beschrijving": "Verwijder één benoemd bestand. Alleen na pre-actie-dump (wat staat er geselecteerd) en met de expliciete go van de gebruiker voor dit bestand.",
       "criteria": {
         "bestand_weg": "{bestand}"
       },
@@ -51,7 +52,8 @@
       "variabelen": [
         "bestand"
       ],
-      "vereist_go": true
+      "vereist_go": true,
+      "live_geverifieerd": false
     }
   ],
   "versie": "0.1"

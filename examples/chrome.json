@@ -21,7 +21,8 @@
       "stop_als": [],
       "variabelen": [
         "url"
-      ]
+      ],
+      "live_geverifieerd": false
     },
     {
       "actions": [
@@ -47,7 +48,8 @@
       ],
       "variabelen": [
         "url"
-      ]
+      ],
+      "live_geverifieerd": false
     }
   ],
   "versie": "0.1"

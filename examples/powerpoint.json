@@ -1,0 +1,66 @@
+{
+  "actieboek": "powerpoint",
+  "versie": "0.1",
+  "app": "Microsoft PowerPoint",
+  "beschrijving": "Vaste handelingen voor PowerPoint (Microsoft 365). Alleen openen/sluiten. Bij niet-opgeslagen wijzigingen stopt sluiten aan de bewaardialoog. BEPERKING (live vastgesteld 2026-12-23): zelfde Office-aanmelddialoog als bij Excel; PowerPoint opent erachter maar de verificatie kan het venster niet zien zolang de dialoog voorstaat. Zie het excel-boek.",
+  "handelingen": [
+    {
+      "naam": "open_powerpoint",
+      "beschrijving": "Open Microsoft PowerPoint. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "PowerPoint"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_powerpoint",
+      "beschrijving": "Sluit PowerPoint. Bij niet-opgeslagen werk stopt de run aan de bewaardialoog in plaats van te kiezen.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "PowerPoint"
+      },
+      "stop_als": [
+        "dialoog vraagt om wijzigingen op te slaan"
+      ],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

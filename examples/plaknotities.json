@@ -1,0 +1,46 @@
+{
+  "actieboek": "plaknotities",
+  "versie": "0.1",
+  "app": "Plaknotities (Sticky Notes)",
+  "beschrijving": "Vaste handelingen voor Plaknotities. Starten gaat via de AppsFolder-snelkoppeling van de nieuwe Sticky Notes-app.",
+  "handelingen": [
+    {
+      "naam": "open_plaknotities",
+      "beschrijving": "Open Plaknotities.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "shell:AppsFolder\\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "Plaknotities"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_plaknotities",
+      "beschrijving": "Sluit het Plaknotities-venster (de app blijft op de achtergrond bestaan).",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Plaknotities"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    }
+  ]
+}

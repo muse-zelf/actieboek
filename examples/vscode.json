@@ -1,0 +1,64 @@
+{
+  "actieboek": "vscode",
+  "versie": "0.1",
+  "app": "Visual Studio Code",
+  "beschrijving": "Vaste handelingen voor VS Code (geinstalleerd op D:\\Microsoft VS Code). Alleen de editor openen/sluiten; code bewerken is geen vaste handeling.",
+  "handelingen": [
+    {
+      "naam": "open_vscode",
+      "beschrijving": "Open Visual Studio Code. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "D:\\Microsoft VS Code\\Code.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Visual Studio Code"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_vscode",
+      "beschrijving": "Sluit VS Code. Bij niet-opgeslagen bestanden kan VS Code zelf een dialoog tonen; de verificatie faalt dan eerlijk in plaats van te klikken.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Visual Studio Code"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

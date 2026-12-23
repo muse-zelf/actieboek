@@ -1,0 +1,64 @@
+{
+  "actieboek": "firefox",
+  "versie": "0.1",
+  "app": "Mozilla Firefox",
+  "beschrijving": "Vaste handelingen voor Firefox (geinstalleerd: C:\\Program Files\\Mozilla Firefox). Sites deterministisch openen doet het Chrome-boek; Firefox staat hier voor pagina's die in Firefox ingelogd zijn.",
+  "handelingen": [
+    {
+      "naam": "open_firefox",
+      "beschrijving": "Open Mozilla Firefox. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Firefox"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_firefox",
+      "beschrijving": "Sluit Firefox. De elements-stap na alt+f4 is een wachtstap tegen de sluitrace.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Firefox"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

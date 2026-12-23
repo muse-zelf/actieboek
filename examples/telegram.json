@@ -1,0 +1,64 @@
+{
+  "actieboek": "telegram",
+  "versie": "0.1",
+  "app": "Telegram Desktop",
+  "beschrijving": "Vaste handelingen voor Telegram Desktop. Alleen openen/sluiten - berichten lezen of sturen staat bewust niet in dit boek.",
+  "handelingen": [
+    {
+      "naam": "open_telegram",
+      "beschrijving": "Open Telegram Desktop. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "Telegram.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Telegram"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_telegram",
+      "beschrijving": "Sluit het Telegram-venster (de app kan in het systeemvak blijven draaien).",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Telegram"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

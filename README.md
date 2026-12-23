@@ -63,12 +63,15 @@ write text into a file and save it:
 }
 ```
 
-The full format is specified in [SPEC.md](SPEC.md). Three complete example
-books ship in [`examples/`](examples/): Notepad, Chrome (including the
-login-wall stop) and Windows Explorer (including a destructive, gated
-operation). A reference validator lives in
-[`validator/`](validator/) — an invalid book is refused with reasons, never
-silently skipped.
+The full format is specified in [SPEC.md](SPEC.md). **23 complete books**
+ship in [`examples/`](examples/) — Chrome, Edge, Firefox, Notepad, Explorer,
+Paint, Calculator, Word, Excel, PowerPoint, VS Code, Telegram, Spotify,
+Wireshark, VirtualBox and more — written in one overnight run against a real
+Windows machine and validated 23/23 by the reference validator in
+[`validator/`](validator/). Of their 52 operations, **22 are marked
+`live_geverifieerd: true`** — executed live, criterion checked against real
+system state. The other 30 honestly say `false`: schema-valid, not yet
+proven. An invalid book is refused with reasons, never silently skipped.
 
 ## Status
 
@@ -103,8 +106,9 @@ de harness voert de acties deterministisch uit, verifieert het criterium
 tegen de echte toestand (nooit op modelwoord) en stopt de run aan de
 stopvoorwaarden — bijvoorbeeld een inlogmuur. Destructieve handelingen
 staan gemarkeerd en kunnen niet zonder expliciete menselijke go per
-opdracht. De volledige specificatie staat in [SPEC.md](SPEC.md), met drie
-voorbeeldboeken in [`examples/`](examples/) en een referentie-validator in
+opdracht. De volledige specificatie staat in [SPEC.md](SPEC.md), met 23
+boeken in [`examples/`](examples/) (52 handelingen, 22 live geverifieerd,
+de rest eerlijk gemarkeerd als nog niet bewezen) en een referentie-validator in
 [`validator/`](validator/).
 
 ## License

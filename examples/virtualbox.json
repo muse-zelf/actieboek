@@ -1,0 +1,64 @@
+{
+  "actieboek": "virtualbox",
+  "versie": "0.1",
+  "app": "Oracle VirtualBox",
+  "beschrijving": "Vaste handelingen voor VirtualBox (geinstalleerd op D:\\Oracle\\VirtualBox) - de basis voor het Metasploit-lab. Alleen de Manager openen/sluiten; VM's starten of instellingen wijzigen doet dit boek niet.",
+  "handelingen": [
+    {
+      "naam": "open_virtualbox",
+      "beschrijving": "Open de VirtualBox Manager. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "D:\\Oracle\\VirtualBox\\VirtualBox.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "VirtualBox"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_virtualbox",
+      "beschrijving": "Sluit de VirtualBox Manager (draaiende VM's blijven draaien).",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "VirtualBox"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

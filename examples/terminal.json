@@ -1,0 +1,104 @@
+{
+  "actieboek": "terminal",
+  "versie": "0.1",
+  "app": "Windows Terminal",
+  "beschrijving": "Vaste handelingen voor Windows Terminal (standaardprofiel: Windows PowerShell). voer_commando_uit typt letterlijk wat er als commando wordt meegegeven - geef alleen onschadelijke, leesbare commando's mee (bv. echo of dir).",
+  "handelingen": [
+    {
+      "naam": "open_terminal",
+      "beschrijving": "Open Windows Terminal.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "wt.exe"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "PowerShell"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "voer_commando_uit",
+      "beschrijving": "Open de Terminal, typ een commando en druk Enter. De verwachte tekst moet daarna in de uitvoer staan. De elements-stap wacht tot de prompt klaar is voor er getypt wordt; de ocr-stap geeft de uitvoer tijd om te verschijnen.",
+      "variabelen": [
+        "commando",
+        "verwacht"
+      ],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "wt.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 4
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "type",
+          "args": {
+            "text": "{commando}"
+          }
+        },
+        {
+          "tool": "key",
+          "args": {
+            "combo": "enter"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 2
+          }
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "{verwacht}"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_terminal",
+      "beschrijving": "Sluit de Terminal. Bij meerdere tabbladen kan Windows een bevestiging vragen; dan faalt de verificatie eerlijk in plaats van te klikken.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "PowerShell"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

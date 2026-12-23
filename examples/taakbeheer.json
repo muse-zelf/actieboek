@@ -1,0 +1,56 @@
+{
+  "actieboek": "taakbeheer",
+  "versie": "0.1",
+  "app": "Taakbeheer (Task Manager)",
+  "beschrijving": "Vaste handelingen voor Taakbeheer. Alleen kijken en openen/sluiten - processen beeindigen is destructief en staat bewust niet in dit boek. BEPERKING (live vastgesteld 2026-12-23): Taakbeheer draait verhoogd (elevated); alt+f4/WM_CLOSE vanuit Shelby's niet-verhoogde context wordt door Windows (UIPI) genegeerd - sluit_taakbeheer kan daardoor niet werken en staat eerlijk op onverified. Alleen een verhoogde actie of Stop-Process sluit het venster.",
+  "handelingen": [
+    {
+      "naam": "open_taakbeheer",
+      "beschrijving": "Open Taakbeheer.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Windows\\System32\\taskmgr.exe"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "Taakbeheer"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_taakbeheer",
+      "beschrijving": "Sluit Taakbeheer. De elements-stap na alt+f4 is een wachtstap: zo controleert de rechter pas als het venster echt weg kan zijn.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 2
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Taakbeheer"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

@@ -27,7 +27,7 @@ import sys
 
 KNOWN_TOOLS = {"open", "open_url", "click_element", "click", "type", "key",
                "scroll", "typ_in_bestand", "elements", "ocr", "screenshot",
-               "done"}
+               "wacht", "done"}
 
 # Dutch stop words used by the token matcher (books are written in Dutch).
 _STOP = {"het", "een", "in", "op", "te", "en", "van", "de", "met", "als",

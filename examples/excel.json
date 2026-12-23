@@ -1,0 +1,66 @@
+{
+  "actieboek": "excel",
+  "versie": "0.1",
+  "app": "Microsoft Excel",
+  "beschrijving": "Vaste handelingen voor Excel (Microsoft 365). Alleen openen/sluiten; cellen bewerken is UIA-werk dat niet als vaste handeling is vastgelegd. Bij niet-opgeslagen wijzigingen stopt sluiten aan de bewaardialoog. BEPERKING (live vastgesteld 2026-12-23): bij het openen toont Office de dialoog 'Aanmelden om Office in te stellen' op de voorgrond; Excel opent er wel achter (venster bestaat), maar de schermtekst-rechter kan 'Excel' dan niet zien en de verificatie faalt eerlijk. De aanmelddialoog klikt Shelby niet weg (inloggrens). Zodra de gebruiker die eenmalig zelf heeft weggeklikt, kan open_excel opnieuw getoetst worden.",
+  "handelingen": [
+    {
+      "naam": "open_excel",
+      "beschrijving": "Open Microsoft Excel. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Excel"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_excel",
+      "beschrijving": "Sluit Excel. Bij niet-opgeslagen werk stopt de run aan de bewaardialoog in plaats van te kiezen.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Excel"
+      },
+      "stop_als": [
+        "dialoog vraagt om wijzigingen op te slaan"
+      ],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

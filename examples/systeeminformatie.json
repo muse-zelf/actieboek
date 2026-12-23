@@ -1,0 +1,64 @@
+{
+  "actieboek": "systeeminformatie",
+  "versie": "0.1",
+  "app": "Systeeminformatie (msinfo32)",
+  "beschrijving": "Vaste handelingen voor Systeeminformatie (msinfo32) - alleen lezen: hardware- en softwareoverzicht van de pc, handig voor inventarisvragen.",
+  "handelingen": [
+    {
+      "naam": "open_systeeminformatie",
+      "beschrijving": "Open Systeeminformatie. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Windows\\System32\\msinfo32.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Systeeminformatie"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_systeeminformatie",
+      "beschrijving": "Sluit Systeeminformatie.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Systeeminformatie"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

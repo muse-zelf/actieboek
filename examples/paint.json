@@ -1,0 +1,62 @@
+{
+  "actieboek": "paint",
+  "versie": "0.1",
+  "app": "Paint (Microsoft Paint)",
+  "beschrijving": "Vaste handelingen voor de nieuwe Paint (Appx). Starten gaat via de app-alias mspaint.exe. Tekenen op coordinaten is bewust GEEN handeling: zonder UIA-structuur is dat gokwerk.",
+  "handelingen": [
+    {
+      "naam": "open_paint",
+      "beschrijving": "Open Paint met een leeg tekenblad. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "mspaint.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 6
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Paint"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_paint",
+      "beschrijving": "Sluit Paint. Bij niet-opgeslagen werk stopt de run aan de bewaardialoog in plaats van te kiezen.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Paint"
+      },
+      "stop_als": [
+        "dialoog vraagt om wijzigingen op te slaan"
+      ],
+      "destructief": false,
+      "live_geverifieerd": true
+    }
+  ]
+}

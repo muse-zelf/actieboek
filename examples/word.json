@@ -1,0 +1,62 @@
+{
+  "actieboek": "word",
+  "versie": "0.1",
+  "app": "Microsoft Word",
+  "beschrijving": "Vaste handelingen voor Word (Microsoft 365). Documenten schrijven/bewaren doet het Kladblok-boek deterministisch voor tekstbestanden; dit boek dekt Word zelf openen en sluiten. Bij niet-opgeslagen wijzigingen stopt sluiten aan de bewaardialoog.",
+  "handelingen": [
+    {
+      "naam": "open_word",
+      "beschrijving": "Open Microsoft Word. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 8
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Word"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_word",
+      "beschrijving": "Sluit Word. Bij niet-opgeslagen werk stopt de run aan de bewaardialoog in plaats van te kiezen.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Word"
+      },
+      "stop_als": [
+        "dialoog vraagt om wijzigingen op te slaan"
+      ],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

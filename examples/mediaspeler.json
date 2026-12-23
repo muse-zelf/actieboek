@@ -1,0 +1,95 @@
+{
+  "actieboek": "mediaspeler",
+  "versie": "0.1",
+  "app": "Windows Media Player (Legacy)",
+  "beschrijving": "Vaste handelingen voor Windows Media Player Legacy. Een mediabestand openen gebeurt via de standaard-app; op deze pc is dat voor de meeste formaten Media Player.",
+  "handelingen": [
+    {
+      "naam": "open_mediaspeler",
+      "beschrijving": "Open Windows Media Player. De venstertitel op deze pc is 'Eerdere versie van Windows Mediaspeler' (live vastgesteld) - daarom toetst het criterium op 'Mediaspeler'. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Program Files\\Windows Media Player\\wmplayer.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 6
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Mediaspeler"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "speel_bestand",
+      "beschrijving": "Open een mediabestand in de standaard mediaspeler. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [
+        "bestand"
+      ],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "{bestand}"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 6
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "{bestand}"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_mediaspeler",
+      "beschrijving": "Sluit Media Player.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Mediaspeler"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

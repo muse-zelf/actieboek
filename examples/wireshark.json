@@ -1,0 +1,64 @@
+{
+  "actieboek": "wireshark",
+  "versie": "0.1",
+  "app": "Wireshark",
+  "beschrijving": "Vaste handelingen voor Wireshark. Alleen openen/sluiten; captures starten of filters zetten is labwerk dat de gebruiker per opdracht stuurt (pentest-discipline).",
+  "handelingen": [
+    {
+      "naam": "open_wireshark",
+      "beschrijving": "Open Wireshark. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "Wireshark.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Wireshark"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_wireshark",
+      "beschrijving": "Sluit Wireshark. Bij een lopende capture kan Wireshark zelf vragen om op te slaan; de verificatie faalt dan eerlijk in plaats van te klikken.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Wireshark"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

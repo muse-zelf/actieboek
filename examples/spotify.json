@@ -1,0 +1,70 @@
+{
+  "actieboek": "spotify",
+  "versie": "0.1",
+  "app": "Spotify",
+  "beschrijving": "Vaste handelingen voor Spotify. Starten gaat via de WindowsApps-alias van de ingelogde gebruiker. Afspelen bedienen (zoeken, klikken in lijsten) staat bewust niet in dit boek: dat is canvas/UIA-gokwerk. BEPERKING (live vastgesteld 2026-12-23): sluit_spotify faalde twee keer - op het moment van alt+f4 stond Shelby's eigen venster op de voorgrond, niet Spotify; Spotify bleef open. open_spotify is wel geverifieerd.",
+  "handelingen": [
+    {
+      "naam": "open_spotify",
+      "beschrijving": "Open Spotify. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\Spotify.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 8
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Spotify"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_spotify",
+      "beschrijving": "Sluit het Spotify-venster (de app kan in het systeemvak blijven draaien).",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 2
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Spotify"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

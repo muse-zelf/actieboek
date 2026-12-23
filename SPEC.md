@@ -46,6 +46,7 @@ part of the format and are defined below for non-Dutch readers.
 | `stop_als` | array of string | **yes** | Stop conditions (see §6). May be empty. |
 | `destructief` | boolean | **yes** | `true` if the operation destroys or irreversibly changes data. |
 | `vereist_go` | boolean | conditional | Must be `true` when `destructief` is `true` (see §7). |
+| `live_geverifieerd` | boolean | no | `true` only when this operation has been executed live and its criterion verified against real system state. Absent or `false` means: written and schema-valid, not yet proven. Never set it on a model's word. |
 | `bij_stop` | string | no | What happens when a stop condition fires (e.g. "run ends with report and screenshot; fill in nothing, click nothing"). |
 
 ### 3.1 Starting the application ("openen")
@@ -77,6 +78,7 @@ only valid if the harness actually implements it. The reference tool set:
 | `elements` | Read the accessibility (UIA) element list. |
 | `ocr` | Read visible text via OCR. |
 | `screenshot` | Capture the screen. |
+| `wacht` | Wait a fixed number of seconds (`{"seconden": N}`) — for slow-starting apps, so timing is part of the score instead of a guess. |
 | `done` | Mark the run finished. |
 
 Other harnesses may extend the set; a validator must reject tools it does

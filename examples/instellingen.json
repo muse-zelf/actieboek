@@ -1,0 +1,67 @@
+{
+  "actieboek": "instellingen",
+  "versie": "0.1",
+  "app": "Instellingen (Windows Settings)",
+  "beschrijving": "Vaste handelingen voor Instellingen. ALLEEN pagina's openen en lezen - dit boek wijzigt nooit een instelling. Pagina-namen zijn de ms-settings:-sleutels (bv. windowsupdate, bluetooth, display).",
+  "handelingen": [
+    {
+      "naam": "open_instellingen",
+      "beschrijving": "Open Instellingen op de startpagina.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "ms-settings:"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "Instellingen"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "open_pagina",
+      "beschrijving": "Open een specifieke Instellingen-pagina via haar ms-settings:-sleutel. Alleen kijken, niks aanpassen.",
+      "variabelen": [
+        "pagina"
+      ],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "ms-settings:{pagina}"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "Instellingen"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_instellingen",
+      "beschrijving": "Sluit het Instellingen-venster.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Instellingen"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

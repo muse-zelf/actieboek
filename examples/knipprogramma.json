@@ -1,0 +1,64 @@
+{
+  "actieboek": "knipprogramma",
+  "versie": "0.1",
+  "app": "Knipprogramma (Snipping Tool)",
+  "beschrijving": "Vaste handelingen voor het Knipprogramma. Starten gaat via de WindowsApps-alias SnippingTool.exe. Een knipsel maken vraagt een moduskeuze + slepen; dat staat als handeling genoteerd maar is zonder coordinaten geen deterministische actie.",
+  "handelingen": [
+    {
+      "naam": "open_knipprogramma",
+      "beschrijving": "Open het Knipprogramma. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "SnippingTool.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 10
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Knipprogramma"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_knipprogramma",
+      "beschrijving": "Sluit het Knipprogramma.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Knipprogramma"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    }
+  ]
+}

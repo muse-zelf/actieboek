@@ -1,0 +1,103 @@
+{
+  "actieboek": "rekenmachine",
+  "versie": "0.1",
+  "app": "Rekenmachine (Windows Calculator)",
+  "beschrijving": "Vaste handelingen voor de Windows-Rekenmachine. Typen gaat via Unicode-invoer; de Rekenmachine neemt cijfers en operatoren (+ - * /) als toetsen aan. Valkuil: het venster moet de focus hebben voor er getypt wordt - 'open' zorgt daarvoor.",
+  "handelingen": [
+    {
+      "naam": "open_rekenmachine",
+      "beschrijving": "Open de Rekenmachine.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Windows\\System32\\calc.exe"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "Rekenmachine"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "bereken",
+      "beschrijving": "Open de Rekenmachine, typ een som als toetsen (bv. 6*7) en druk Enter. Het resultaat moet daarna op het display staan.",
+      "variabelen": [
+        "uitdrukking",
+        "resultaat"
+      ],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Windows\\System32\\calc.exe"
+          }
+        },
+        {
+          "tool": "type",
+          "args": {
+            "text": "{uitdrukking}"
+          }
+        },
+        {
+          "tool": "key",
+          "args": {
+            "combo": "enter"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "{resultaat}"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "wis_berekening",
+      "beschrijving": "Wis de huidige berekening (Esc werkt als C).",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "esc"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_open": "Rekenmachine"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": false
+    },
+    {
+      "naam": "sluit_rekenmachine",
+      "beschrijving": "Sluit de Rekenmachine. De elements-stap na alt+f4 is een wachtstap: zo controleert de rechter pas als het venster echt weg kan zijn.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Rekenmachine"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    }
+  ]
+}

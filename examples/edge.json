@@ -1,0 +1,60 @@
+{
+  "actieboek": "edge",
+  "versie": "0.1",
+  "app": "Microsoft Edge",
+  "beschrijving": "Vaste handelingen voor Edge. Sites openen met een URL doet het Chrome-boek deterministisch; Edge staat hier voor wie Edge nodig heeft (bv. een pagina die alleen daar ingelogd is). Adressen typen doet het model niet.",
+  "handelingen": [
+    {
+      "naam": "open_edge",
+      "beschrijving": "Open Microsoft Edge. Wachtstappen (elements/ocr) geven de app tijd om te laden; de rechter controleert pas daarna.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "open",
+          "args": {
+            "target": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+          }
+        },
+        {
+          "tool": "wacht",
+          "args": {
+            "seconden": 6
+          }
+        },
+        {
+          "tool": "elements",
+          "args": {}
+        },
+        {
+          "tool": "ocr",
+          "args": {}
+        }
+      ],
+      "criteria": {
+        "venster_open": "Edge"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    },
+    {
+      "naam": "sluit_edge",
+      "beschrijving": "Sluit Edge.",
+      "variabelen": [],
+      "actions": [
+        {
+          "tool": "key",
+          "args": {
+            "combo": "alt+f4"
+          }
+        }
+      ],
+      "criteria": {
+        "venster_weg": "Edge"
+      },
+      "stop_als": [],
+      "destructief": false,
+      "live_geverifieerd": true
+    }
+  ]
+}
