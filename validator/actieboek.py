@@ -11,12 +11,16 @@ matching + stop-pattern detection over supplied screen text. Reading the
 screen, executing actions and verifying criteria are the harness's job; it
 feeds the screen text in here.
 
-Format v1 (see SPEC.md):
+Format v1.1 (see SPEC.md):
 - book: actieboek, versie, app, handelingen (non-empty)
 - operation: naam (unique), variabelen, actions (non-empty), criteria,
   stop_als, destructief; destructief => vereist_go is True
 - every {variable} used in actions/criteria is declared, and vice versa
 - only tools the harness actually knows
+- verificatie_bewijs (v1.1): machine-readable evidence behind a
+  live_geverifieerd claim -- clean re-run + effect confirmed through a
+  non-screen channel. A claim that contradicts its own evidence is
+  invalid; a pre-v1.1 claim without evidence stays valid but warns.
 """
 from __future__ import annotations
 
@@ -28,6 +32,10 @@ import sys
 KNOWN_TOOLS = {"open", "open_url", "click_element", "click", "type", "key",
                "scroll", "typ_in_bestand", "elements", "ocr", "screenshot",
                "wacht", "done"}
+
+# Channels that can confirm an operation's effect outside the screen.
+# Screen/screenshot/ocr are deliberately absent: seeing is not verifying.
+BEWIJS_KANALEN = {"bestand", "api", "uia", "vensterstaat", "record"}
 
 # Dutch stop words used by the token matcher (books are written in Dutch).
 _STOP = {"het", "een", "in", "op", "te", "en", "van", "de", "met", "als",
@@ -75,7 +83,56 @@ def valideer_boek(boek) -> list[str]:
                 f"{naam}: variabelen gebruikt {sorted(gebruikt)} != gedeclareerd {sorted(gedeclareerd)}")
         if h.get("destructief") and h.get("vereist_go") is not True:
             fouten.append(f"{naam}: destructief zonder vereist_go")
+        fouten.extend(_bewijs_fouten(naam, h))
     return fouten
+
+
+def _bewijs_fouten(naam: str, h: dict) -> list[str]:
+    """v1.1: a verificatie_bewijs record must be well-formed, and a
+    live_geverifieerd claim must not contradict its own evidence."""
+    bewijs = h.get("verificatie_bewijs")
+    if bewijs is None:
+        return []
+    if not isinstance(bewijs, dict):
+        return [f"{naam}: verificatie_bewijs is geen object"]
+    fouten = []
+    for veld in ("schone_herrun", "effect_bevestigd"):
+        if not isinstance(bewijs.get(veld), bool):
+            fouten.append(f"{naam}: verificatie_bewijs.{veld} moet boolean zijn")
+    if bewijs.get("effect_kanaal") not in BEWIJS_KANALEN:
+        fouten.append(
+            f"{naam}: verificatie_bewijs.effect_kanaal "
+            f"{bewijs.get('effect_kanaal')!r} is geen niet-schermkanaal "
+            f"({sorted(BEWIJS_KANALEN)})")
+    if not str(bewijs.get("run_id", "")).strip():
+        fouten.append(f"{naam}: verificatie_bewijs.run_id ontbreekt")
+    if "observatie_id" in bewijs and not isinstance(bewijs["observatie_id"], str):
+        fouten.append(f"{naam}: verificatie_bewijs.observatie_id moet string zijn")
+    if h.get("live_geverifieerd") is True and not fouten:
+        if bewijs["schone_herrun"] is not True:
+            fouten.append(f"{naam}: live_geverifieerd zonder schone her-run")
+        if bewijs["effect_bevestigd"] is not True:
+            fouten.append(f"{naam}: live_geverifieerd zonder bevestigd effect")
+    return fouten
+
+
+def waarschuwingen_boek(boek) -> list[str]:
+    """Non-fatal honesty warnings. Pre-v1.1 live_geverifieerd flags carry
+    no evidence record yet: they stay valid, but the validator names them
+    so the gap is visible instead of silent. New claims must carry
+    verificatie_bewijs (SPEC v1.1 section 5.1)."""
+    waarschuwingen = []
+    if not isinstance(boek, dict):
+        return waarschuwingen
+    for h in boek.get("handelingen", []):
+        naam = h.get("naam", "?")
+        if h.get("live_geverifieerd") is True and "verificatie_bewijs" not in h:
+            waarschuwingen.append(
+                f"{naam}: live_geverifieerd zonder verificatie_bewijs (pre-v1.1)")
+        if h.get("live_geverifieerd") is not True and "verificatie_bewijs" in h:
+            waarschuwingen.append(
+                f"{naam}: verificatie_bewijs aanwezig maar niet live_geverifieerd")
+    return waarschuwingen
 
 
 def laad_boeken(map_pad: str) -> tuple[dict, list]:
@@ -212,8 +269,14 @@ def main(argv: list[str]) -> int:
     map_pad = argv[1] if len(argv) > 1 else os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "..", "examples")
     geldig, geweigerd = laad_boeken(map_pad)
+    waarschuwingen = []
     for naam, boek in sorted(geldig.items()):
         print(f"{naam}: OK ({len(boek['handelingen'])} handelingen)")
+        waarschuwingen.extend(f"{naam}/{w}" for w in waarschuwingen_boek(boek))
+    for w in waarschuwingen:
+        print(f"  WAARSCHUWING {w}")
+    if waarschuwingen:
+        print(f"{len(waarschuwingen)} waarschuwing(en) -- geldig, maar benoemd")
     totaal = 0
     for bestandsnaam, fouten in geweigerd:
         totaal += len(fouten)

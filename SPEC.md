@@ -1,7 +1,10 @@
-# Actieboek Format Specification — v1.0.0
+# Actieboek Format Specification — v1.1.0
 
-**Version:** 1.0.0 — 2026-12-23
-**Status:** v1, published from a working implementation (Shelby's harness).
+**Version:** 1.1.0 — 2026-12-23
+**Status:** v1.1, published from a working implementation (Shelby's harness).
+Adds `verificatie_bewijs` (§5.1): the evidence behind a `live_geverifieerd`
+claim becomes part of the book, not just of a run report. Backward
+compatible — every valid v1.0 book stays valid (§9).
 **Files:** one book per JSON file, UTF-8 encoded.
 
 An Actieboek ("action book") describes, for one application, the fixed set
@@ -46,7 +49,8 @@ part of the format and are defined below for non-Dutch readers.
 | `stop_als` | array of string | **yes** | Stop conditions (see §6). May be empty. |
 | `destructief` | boolean | **yes** | `true` if the operation destroys or irreversibly changes data. |
 | `vereist_go` | boolean | conditional | Must be `true` when `destructief` is `true` (see §7). |
-| `live_geverifieerd` | boolean | no | `true` only when this operation has been executed live and its criterion verified against real system state. Absent or `false` means: written and schema-valid, not yet proven. Never set it on a model's word. |
+| `live_geverifieerd` | boolean | no | `true` only when this operation has been executed live and its criterion verified against real system state. Absent or `false` means: written and schema-valid, not yet proven. Never set it on a model's word. Since v1.1 a new `true` claim must carry `verificatie_bewijs` (§5.1). |
+| `verificatie_bewijs` | object | conditional | Machine-readable evidence for a `live_geverifieerd: true` claim (see §5.1). Required for claims made under v1.1 or later; pre-v1.1 claims without it stay valid but are named as warnings by the validator. |
 | `bij_stop` | string | no | What happens when a stop condition fires (e.g. "run ends with report and screenshot; fill in nothing, click nothing"). |
 
 ### 3.1 Starting the application ("openen")
@@ -121,6 +125,41 @@ Reference criterion keys (an open vocabulary; harnesses document their own):
 | `venster_open` / `venster_weg` | A window for the named target is open / is gone. |
 | `pagina_geladen` | The browser has loaded the named URL. |
 
+### 5.1 Evidence for a verified claim (`verificatie_bewijs`, v1.1)
+
+A flag is a claim; the book should carry its proof. An operation that sets
+`live_geverifieerd: true` under v1.1 or later records how that was earned:
+
+```json
+"verificatie_bewijs": {
+  "schone_herrun": true,
+  "effect_kanaal": "bestand",
+  "effect_bevestigd": true,
+  "run_id": "<id of the harness run that proved it>",
+  "observatie_id": "<hash prefix of the screen observation at verification>"
+}
+```
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `schone_herrun` | boolean | **yes** | The operation was re-run clean, from zero, not continued from a half-finished state. |
+| `effect_kanaal` | string | **yes** | The non-screen channel that confirmed the effect: `bestand` (file), `api`, `uia` (accessibility tree), `vensterstaat` (window state) or `record`. Screen, screenshot and OCR are **not** valid channels — seeing is not verifying. |
+| `effect_bevestigd` | boolean | **yes** | That channel confirmed the criterion actually holds. |
+| `run_id` | string | **yes** | Identifier of the proving run, so the evidence can be traced back to its report. |
+| `observatie_id` | string | no | Hash of the screen observation (window, focus, element tree) the approval/verification was bound to; a changed observation voids it. |
+
+Rules:
+
+- A `live_geverifieerd: true` claim whose own evidence says
+  `schone_herrun: false` or `effect_bevestigd: false`, or whose
+  `effect_kanaal` is a screen channel, is **invalid** — the claim
+  contradicts its proof.
+- **Migration:** claims made before v1.1 have no evidence record. They
+  remain valid (their proof lives in run reports), but a conforming
+  validator names each one as a warning, so the gap is visible rather
+  than silent. Re-verifying an operation under v1.1 replaces the warning
+  with evidence; nothing is grandfathered silently forever.
+
 ## 6. Stop conditions (`stop_als`) — semantics
 
 A stop condition is a short natural-language description of a screen state,
@@ -174,9 +213,14 @@ when any of these fail — mirroring the reference validator in
 7. The placeholders used in `actions` + `criteria` do not exactly equal
    the declared `variabelen`.
 8. `destructief` is `true` while `vereist_go` is not `true`.
+9. (v1.1) A `verificatie_bewijs` record is malformed, names a screen
+   channel as `effect_kanaal`, or contradicts a `live_geverifieerd: true`
+   claim (§5.1).
 
 Loading is all-or-reported: valid books load, invalid books are refused
-with their list of errors.
+with their list of errors. Warnings (pre-v1.1 claims without evidence,
+evidence without a claim) never block loading, but a conforming validator
+prints them — honesty gaps are reported, not hidden.
 
 ## 9. Versioning
 
@@ -186,3 +230,9 @@ with their list of errors.
   (new optional fields, new criterion keys, new tools in a harness's own
   set) do not change the format version; changes to required fields or to
   the semantics of §§5–7 do.
+- **v1.1.0 (2026-12-23):** `verificatie_bewijs` (§5.1) — evidence records
+  for `live_geverifieerd` claims, validator warnings for pre-v1.1 claims
+  without evidence. Backward compatible: every valid v1.0 book stays
+  valid, and the 23 published example books validate unchanged (22
+  warnings name the claims still owing evidence).
+- **v1.0.0 (2026-12-23):** first publication, 23 example books.
