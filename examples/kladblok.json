@@ -1,0 +1,103 @@
+{
+  "actieboek": "kladblok",
+  "app": "Kladblok (Windows)",
+  "beschrijving": "Vaste handelingen voor Kladblok. Het model kiest een handeling en vult variabelen in; de harness voert de acties deterministisch uit en verifieert het criterium.",
+  "handelingen": [
+    {
+      "actions": [
+        {
+          "args": {
+            "target": "{bestand}"
+          },
+          "tool": "open"
+        },
+        {
+          "args": {
+            "name": "Teksteditor",
+            "typeable": true
+          },
+          "tool": "click_element"
+        },
+        {
+          "args": {
+            "text": "{tekst}"
+          },
+          "tool": "type"
+        },
+        {
+          "args": {
+            "combo": "ctrl+s"
+          },
+          "tool": "key"
+        }
+      ],
+      "beschrijving": "Open een tekstbestand, typ tekst in het tekstvlak en sla op.",
+      "criteria": {
+        "bestand": "{bestand}",
+        "bevat": "{tekst}"
+      },
+      "destructief": false,
+      "naam": "schrijf_in_bestand",
+      "stop_als": [],
+      "variabelen": [
+        "bestand",
+        "tekst"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "args": {
+            "combo": "ctrl+shift+s"
+          },
+          "tool": "key"
+        },
+        {
+          "args": {
+            "text": "{bestand}"
+          },
+          "tool": "type"
+        },
+        {
+          "args": {
+            "combo": "enter"
+          },
+          "tool": "key"
+        }
+      ],
+      "beschrijving": "Sla het open document op onder een nieuwe naam (Ctrl+Shift+S, pad typen, Enter).",
+      "criteria": {
+        "bestand_bestaat": "{bestand}"
+      },
+      "destructief": false,
+      "naam": "opslaan_als",
+      "stop_als": [
+        "dialoog vraagt om een bestaand bestand te overschrijven"
+      ],
+      "variabelen": [
+        "bestand"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "args": {
+            "combo": "alt+f4"
+          },
+          "tool": "key"
+        }
+      ],
+      "beschrijving": "Sluit het Kladblok-venster.",
+      "criteria": {
+        "venster_weg": "Kladblok"
+      },
+      "destructief": false,
+      "naam": "sluiten",
+      "stop_als": [
+        "dialoog vraagt om wijzigingen op te slaan"
+      ],
+      "variabelen": []
+    }
+  ],
+  "versie": "0.1"
+}

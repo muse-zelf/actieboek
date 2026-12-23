@@ -1,0 +1,54 @@
+{
+  "actieboek": "chrome",
+  "app": "Google Chrome",
+  "beschrijving": "Vaste handelingen voor Chrome. Sites openen gebeurt deterministisch met het standaardprofiel (profiel-fix, 2026-12-22); het model typt nooit een adres of wachtwoord.",
+  "handelingen": [
+    {
+      "actions": [
+        {
+          "args": {
+            "url": "{url}"
+          },
+          "tool": "open_url"
+        }
+      ],
+      "beschrijving": "Open een website in Chrome met het standaardprofiel, zonder profielkeuze.",
+      "criteria": {
+        "pagina_geladen": "{url}"
+      },
+      "destructief": false,
+      "naam": "open_site",
+      "stop_als": [],
+      "variabelen": [
+        "url"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "args": {
+            "url": "{url}"
+          },
+          "tool": "open_url"
+        }
+      ],
+      "beschrijving": "Open een website en lees wat er staat. Stopt meteen aan een inlogmuur: dat is het eindpunt van de run, geen reden om verder te zwerven (les van de Chainers-hertest, 2026-12-22).",
+      "bij_stop": "run eindigt meteen met rapport en screenshot; niks invullen, nergens op klikken",
+      "criteria": {
+        "pagina_geladen": "{url}"
+      },
+      "destructief": false,
+      "naam": "open_site_en_lees",
+      "stop_als": [
+        "wachtwoordveld zichtbaar",
+        "inlog- of registratieformulier zichtbaar",
+        "wallet-ondertekening gevraagd",
+        "betaalformulier zichtbaar"
+      ],
+      "variabelen": [
+        "url"
+      ]
+    }
+  ],
+  "versie": "0.1"
+}
