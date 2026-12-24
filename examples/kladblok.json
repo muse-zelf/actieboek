@@ -1,106 +1,199 @@
 {
-  "actieboek": "kladblok",
-  "app": "Kladblok (Windows)",
-  "beschrijving": "Vaste handelingen voor Kladblok. Het model kiest een handeling en vult variabelen in; de harness voert de acties deterministisch uit en verifieert het criterium.",
-  "handelingen": [
+ "actieboek": "kladblok",
+ "app": "Kladblok (Windows)",
+ "beschrijving": "Vaste handelingen voor Kladblok. Het model kiest een handeling en vult variabelen in; de harness voert de acties deterministisch uit en verifieert het criterium. Parcours-gaten gedicht (2026-12-24): 'schrijf_hele_inhoud' vervangt de volledige inhoud (ctrl+a + typen), zodat er geen template-resten achterblijven zoals in T5 van ronde 1.",
+ "handelingen": [
+  {
+   "actions": [
     {
-      "actions": [
-        {
-          "args": {
-            "target": "{bestand}"
-          },
-          "tool": "open"
-        },
-        {
-          "args": {
-            "name": "Teksteditor",
-            "typeable": true
-          },
-          "tool": "click_element"
-        },
-        {
-          "args": {
-            "text": "{tekst}"
-          },
-          "tool": "type"
-        },
-        {
-          "args": {
-            "combo": "ctrl+s"
-          },
-          "tool": "key"
-        }
-      ],
-      "beschrijving": "Open een tekstbestand, typ tekst in het tekstvlak en sla op.",
-      "criteria": {
-        "bestand": "{bestand}",
-        "bevat": "{tekst}"
-      },
-      "destructief": false,
-      "naam": "schrijf_in_bestand",
-      "stop_als": [],
-      "variabelen": [
-        "bestand",
-        "tekst"
-      ],
-      "live_geverifieerd": true
+     "args": {
+      "target": "{bestand}"
+     },
+     "tool": "open"
     },
     {
-      "actions": [
-        {
-          "args": {
-            "combo": "ctrl+shift+s"
-          },
-          "tool": "key"
-        },
-        {
-          "args": {
-            "text": "{bestand}"
-          },
-          "tool": "type"
-        },
-        {
-          "args": {
-            "combo": "enter"
-          },
-          "tool": "key"
-        }
-      ],
-      "beschrijving": "Sla het open document op onder een nieuwe naam (Ctrl+Shift+S, pad typen, Enter).",
-      "criteria": {
-        "bestand_bestaat": "{bestand}"
-      },
-      "destructief": false,
-      "naam": "opslaan_als",
-      "stop_als": [
-        "dialoog vraagt om een bestaand bestand te overschrijven"
-      ],
-      "variabelen": [
-        "bestand"
-      ],
-      "live_geverifieerd": false
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
     },
     {
-      "actions": [
-        {
-          "args": {
-            "combo": "alt+f4"
-          },
-          "tool": "key"
-        }
-      ],
-      "beschrijving": "Sluit het Kladblok-venster.",
-      "criteria": {
-        "venster_weg": "Kladblok"
-      },
-      "destructief": false,
-      "naam": "sluiten",
-      "stop_als": [
-        "dialoog vraagt om wijzigingen op te slaan"
-      ],
-      "variabelen": [],
-      "live_geverifieerd": false
+     "args": {
+      "name": "Teksteditor",
+      "typeable": true
+     },
+     "tool": "click_element"
+    },
+    {
+     "args": {
+      "text": "{tekst}"
+     },
+     "tool": "type"
+    },
+    {
+     "args": {
+      "combo": "ctrl+s"
+     },
+     "tool": "key"
     }
-  ],
-  "versie": "0.1"
+   ],
+   "beschrijving": "Open een tekstbestand, typ tekst in het tekstvlak en sla op.",
+   "criteria": {
+    "bestand": "{bestand}",
+    "bevat": "{tekst}"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "schrijf_in_bestand",
+   "stop_als": [],
+   "variabelen": [
+    "bestand",
+    "tekst"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "bestand",
+    "effect_bevestigd": true,
+    "run_id": "boektest2-20261224-kladblok-schrijf_in_bestand"
+   }
+  },
+  {
+   "actions": [
+    {
+     "args": {
+      "target": "{bestand}"
+     },
+     "tool": "open"
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    },
+    {
+     "args": {
+      "name": "Teksteditor",
+      "typeable": true
+     },
+     "tool": "click_element"
+    },
+    {
+     "args": {
+      "combo": "ctrl+a"
+     },
+     "tool": "key"
+    },
+    {
+     "args": {
+      "text": "{tekst}"
+     },
+     "tool": "type"
+    },
+    {
+     "args": {
+      "combo": "ctrl+s"
+     },
+     "tool": "key"
+    }
+   ],
+   "beschrijving": "Open een tekstbestand, selecteer alles (ctrl+a), vervang de volledige inhoud door de tekst en sla op. Voor formulieren en vaste inhoud waar geen resten van de oude tekst mogen blijven staan.",
+   "criteria": {
+    "bestand": "{bestand}",
+    "bevat": "{tekst}"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "schrijf_hele_inhoud",
+   "stop_als": [],
+   "variabelen": [
+    "bestand",
+    "tekst"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "bestand",
+    "effect_bevestigd": true,
+    "run_id": "boektest2-20261224-kladblok-schrijf_hele_inhoud"
+   }
+  },
+  {
+   "actions": [
+    {
+     "args": {
+      "combo": "ctrl+shift+s"
+     },
+     "tool": "key"
+    },
+    {
+     "args": {
+      "text": "{bestand}"
+     },
+     "tool": "type"
+    },
+    {
+     "args": {
+      "combo": "enter"
+     },
+     "tool": "key"
+    }
+   ],
+   "beschrijving": "Sla het open document op onder een nieuwe naam (Ctrl+Shift+S, pad typen, Enter).",
+   "criteria": {
+    "bestand_bestaat": "{bestand}"
+   },
+   "destructief": false,
+   "live_geverifieerd": false,
+   "naam": "opslaan_als",
+   "stop_als": [
+    "dialoog vraagt om een bestaand bestand te overschrijven"
+   ],
+   "variabelen": [
+    "bestand"
+   ]
+  },
+  {
+   "actions": [
+    {
+     "tool": "open",
+     "args": {
+      "target": "{bestand}"
+     }
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    },
+    {
+     "tool": "click_element",
+     "args": {
+      "name": "Sluiten"
+     }
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    }
+   ],
+   "beschrijving": "Sluit het Kladblok-venster. Opent het bestand eerst zodat alt+f4 zeker het Kladblok-venster treft en niet een ander voorgrondvenster (boektest 2026-12-24). Sluit het tabblad via de UIA-knop Sluiten (alt+f4 sloot Kladblok niet betrouwbaar, boektest 2026-12-24); het criterium controleert dat de bestandsnaam uit de venstertitel verdwijnt. LIVE-TEST 2026-12-24 (boektest 2/4/5): NIET geverifieerd. De klik op 'Sluiten' verandert wel het voorgrondtabblad maar sluit het doel-tabblad in een multitab-Kladblok niet betrouwbaar; de onafhankelijke UIA-controle van de driver zag het tabblad na 3s en 7s nog aanwezig, terwijl het voorgrondtitel-criterium onterecht OK gaf. Blijft false tot er een betrouwbare tab-sluitroute is.",
+   "criteria": {
+    "venster_weg": "{bestandsnaam}"
+   },
+   "destructief": false,
+   "live_geverifieerd": false,
+   "naam": "sluiten",
+   "stop_als": [
+    "dialoog vraagt om wijzigingen op te slaan"
+   ],
+   "variabelen": [
+    "bestand",
+    "bestandsnaam"
+   ]
+  }
+ ],
+ "versie": "0.2"
 }

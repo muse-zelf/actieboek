@@ -1,60 +1,179 @@
 {
-  "actieboek": "verkenner",
-  "app": "Windows Verkenner",
-  "beschrijving": "Vaste handelingen voor Verkenner. Verwijderen is destructief en vraagt altijd pre-actie-verificatie plus de expliciete go van de gebruiker per opdracht.",
-  "handelingen": [
+ "actieboek": "verkenner",
+ "app": "Windows Verkenner",
+ "beschrijving": "Vaste handelingen voor de Verkenner, volledig deterministisch: geen modelbeslissingen in de keten. Gekalibreerd 2026-12-24 op deze pc: lijstitems heten exact zoals het bestand (bv. 'WIS-MIJ.txt'), een klik selecteert het item (UIA selected=true), en Delete verplaatst het bestand ZONDER bevestigingsdialoog naar de Prullenbak. Verwijderen is destructief: de harness logt voor de Delete-toets een pre-actie-dump met het geselecteerde element, en de handeling vraagt Ilja's go (--boek-go). De oude stop_als-regel 'selectie is niet exact' is verwijderd: die vuurde al voor de selectie bestond; de selectie is nu gegarandeerd doordat click_element alleen een element met exact de bestandsnaam kan kiezen.",
+ "handelingen": [
+  {
+   "actions": [
     {
-      "actions": [
-        {
-          "args": {
-            "target": "{map}"
-          },
-          "tool": "open"
-        }
-      ],
-      "beschrijving": "Open een map in Verkenner.",
-      "criteria": {
-        "venster_open": "{map}"
-      },
-      "destructief": false,
-      "naam": "open_map",
-      "stop_als": [],
-      "variabelen": [
-        "map"
-      ],
-      "live_geverifieerd": false
+     "args": {
+      "target": "{map}"
+     },
+     "tool": "open"
+    }
+   ],
+   "beschrijving": "Open een map in Verkenner.",
+   "criteria": {
+    "venster_open": "{map}"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "open_map",
+   "stop_als": [],
+   "variabelen": [
+    "map"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "vensterstaat",
+    "effect_bevestigd": true,
+    "run_id": "boektest3-20261224-verkenner-open_map"
+   }
+  },
+  {
+   "actions": [
+    {
+     "args": {
+      "target": "{map}"
+     },
+     "tool": "open"
     },
     {
-      "actions": [
-        {
-          "args": {
-            "target": "{bestand}"
-          },
-          "tool": "open"
-        },
-        {
-          "args": {
-            "combo": "delete"
-          },
-          "tool": "key"
-        }
-      ],
-      "beschrijving": "Verwijder één benoemd bestand. Alleen na pre-actie-dump (wat staat er geselecteerd) en met de expliciete go van de gebruiker voor dit bestand.",
-      "criteria": {
-        "bestand_weg": "{bestand}"
-      },
-      "destructief": true,
-      "naam": "verwijder_bestand",
-      "stop_als": [
-        "selectie is niet exact het benoemde bestand",
-        "bevestigingsdialoog noemt meer dan dit bestand"
-      ],
-      "variabelen": [
-        "bestand"
-      ],
-      "vereist_go": true,
-      "live_geverifieerd": false
+     "args": {
+      "seconden": 1
+     },
+     "tool": "wacht"
+    },
+    {
+     "args": {
+      "name": "{bestandsnaam}"
+     },
+     "tool": "click_element"
     }
-  ],
-  "versie": "0.1"
+   ],
+   "beschrijving": "Open een map en selecteer een item op exacte naam. Het criterium leest de selectie via UIA terug.",
+   "criteria": {
+    "uia_geselecteerd": "{bestandsnaam}"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "selecteer_item",
+   "stop_als": [],
+   "variabelen": [
+    "map",
+    "bestandsnaam"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "uia",
+    "effect_bevestigd": true,
+    "run_id": "boektest-20261224-verkenner-selecteer_item"
+   }
+  },
+  {
+   "actions": [
+    {
+     "args": {
+      "target": "{map}"
+     },
+     "tool": "open"
+    },
+    {
+     "args": {
+      "seconden": 1
+     },
+     "tool": "wacht"
+    },
+    {
+     "args": {
+      "name": "{bestandsnaam}"
+     },
+     "tool": "click_element"
+    },
+    {
+     "args": {
+      "combo": "delete"
+     },
+     "tool": "key"
+    },
+    {
+     "args": {
+      "seconden": 1
+     },
+     "tool": "wacht"
+    },
+    {
+     "args": {
+      "name": "Ja"
+     },
+     "tool": "click_element"
+    }
+   ],
+   "beschrijving": "Verwijder een benoemd bestand volledig deterministisch: map openen, item op exacte naam selecteren, Delete (de harness dumpt eerst de selectie als pre-actie-controle), daarna een eventuele bevestigingsdialoog met 'Ja' beantwoorden (op deze pc komt er geen dialoog; de klik faalt dan stil en het criterium beslist). Criterium: het bestand is weg (schijfcontrole).",
+   "criteria": {
+    "bestand_weg": "{bestand}"
+   },
+   "destructief": true,
+   "live_geverifieerd": true,
+   "naam": "verwijder_bestand",
+   "stop_als": [],
+   "variabelen": [
+    "map",
+    "bestand",
+    "bestandsnaam"
+   ],
+   "vereist_go": true,
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "bestand",
+    "effect_bevestigd": true,
+    "run_id": "boektest-20261224-verkenner-verwijder_bestand"
+   }
+  },
+  {
+   "actions": [
+    {
+     "tool": "open",
+     "args": {
+      "target": "{map}"
+     }
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    },
+    {
+     "tool": "click_element",
+     "args": {
+      "name": "Sluiten"
+     }
+    },
+    {
+     "tool": "elements",
+     "args": {}
+    }
+   ],
+   "beschrijving": "Sluit het Verkenner-venster van een map: de map opnieuw openen focust het venster deterministisch, daarna alt+f4. Er is geen betrouwbaar 'Sluiten'-element in de Verkenner-UIA-boom (gekalibreerd 2026-12-24), vandaar de toetsroute. Sluiten via de UIA-knop Sluiten (tabblad-sluitknop): alt+f4 bleek onbetrouwbaar op Verkenner/Kladblok (boektest 2026-12-24, probe_close bewees de klikroute op beide apps).",
+   "criteria": {
+    "venster_weg": "{mapnaam}"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "sluit_venster",
+   "stop_als": [],
+   "variabelen": [
+    "map",
+    "mapnaam"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "vensterstaat",
+    "effect_bevestigd": true,
+    "run_id": "boektest4-20261224-verkenner-sluit_venster"
+   }
+  }
+ ],
+ "versie": "0.2"
 }

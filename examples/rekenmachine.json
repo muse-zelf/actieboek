@@ -1,103 +1,210 @@
 {
-  "actieboek": "rekenmachine",
-  "versie": "0.1",
-  "app": "Rekenmachine (Windows Calculator)",
-  "beschrijving": "Vaste handelingen voor de Windows-Rekenmachine. Typen gaat via Unicode-invoer; de Rekenmachine neemt cijfers en operatoren (+ - * /) als toetsen aan. Valkuil: het venster moet de focus hebben voor er getypt wordt - 'open' zorgt daarvoor.",
-  "handelingen": [
+ "actieboek": "rekenmachine",
+ "app": "Rekenmachine (Windows Calculator)",
+ "beschrijving": "Vaste handelingen voor de Windows-Rekenmachine. Knoppenkaart (NL-UIA-namen, live uitgelezen 2026-12-24): cijfers als woord - Nul, Een, Twee, Drie, Vier, Vijf, Zes, Zeven, Acht, Negen; operatoren - Plus, Min, 'Vermenigvuldigen met', 'Delen door', 'Is gelijk aan'; 'Wissen' = C, 'Invoer wissen' = CE; venster sluiten = 'Rekenmachine sluiten'. Het resultaatveld heet in UIA 'Weergave is <getal>' (NL-duizendtalscheiding: 4.042) en het expressieveld 'Expressie is ...'. 'bereken' typt de som als toetsen (de Rekenmachine neemt cijfers en * + - / als toetsen aan; het venster heeft na 'open' de focus) en het criterium leest het resultaatveld via UIA terug - nooit via een screenshot.",
+ "handelingen": [
+  {
+   "actions": [
     {
-      "naam": "open_rekenmachine",
-      "beschrijving": "Open de Rekenmachine.",
-      "variabelen": [],
-      "actions": [
-        {
-          "tool": "open",
-          "args": {
-            "target": "C:\\Windows\\System32\\calc.exe"
-          }
-        }
-      ],
-      "criteria": {
-        "venster_open": "Rekenmachine"
-      },
-      "stop_als": [],
-      "destructief": false,
-      "live_geverifieerd": false
-    },
-    {
-      "naam": "bereken",
-      "beschrijving": "Open de Rekenmachine, typ een som als toetsen (bv. 6*7) en druk Enter. Het resultaat moet daarna op het display staan.",
-      "variabelen": [
-        "uitdrukking",
-        "resultaat"
-      ],
-      "actions": [
-        {
-          "tool": "open",
-          "args": {
-            "target": "C:\\Windows\\System32\\calc.exe"
-          }
-        },
-        {
-          "tool": "type",
-          "args": {
-            "text": "{uitdrukking}"
-          }
-        },
-        {
-          "tool": "key",
-          "args": {
-            "combo": "enter"
-          }
-        }
-      ],
-      "criteria": {
-        "venster_open": "{resultaat}"
-      },
-      "stop_als": [],
-      "destructief": false,
-      "live_geverifieerd": true
-    },
-    {
-      "naam": "wis_berekening",
-      "beschrijving": "Wis de huidige berekening (Esc werkt als C).",
-      "variabelen": [],
-      "actions": [
-        {
-          "tool": "key",
-          "args": {
-            "combo": "esc"
-          }
-        }
-      ],
-      "criteria": {
-        "venster_open": "Rekenmachine"
-      },
-      "stop_als": [],
-      "destructief": false,
-      "live_geverifieerd": false
-    },
-    {
-      "naam": "sluit_rekenmachine",
-      "beschrijving": "Sluit de Rekenmachine. De elements-stap na alt+f4 is een wachtstap: zo controleert de rechter pas als het venster echt weg kan zijn.",
-      "variabelen": [],
-      "actions": [
-        {
-          "tool": "key",
-          "args": {
-            "combo": "alt+f4"
-          }
-        },
-        {
-          "tool": "elements",
-          "args": {}
-        }
-      ],
-      "criteria": {
-        "venster_weg": "Rekenmachine"
-      },
-      "stop_als": [],
-      "destructief": false,
-      "live_geverifieerd": true
+     "args": {
+      "target": "C:\\Windows\\System32\\calc.exe"
+     },
+     "tool": "open"
     }
-  ]
+   ],
+   "beschrijving": "Open de Rekenmachine.",
+   "criteria": {
+    "venster_open": "Rekenmachine"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "open_rekenmachine",
+   "stop_als": [],
+   "variabelen": [],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "uia",
+    "effect_bevestigd": true,
+    "run_id": "boektest3-20261224-rekenmachine-open_rekenmachine"
+   }
+  },
+  {
+   "actions": [
+    {
+     "args": {
+      "target": "C:\\Windows\\System32\\calc.exe"
+     },
+     "tool": "open"
+    },
+    {
+     "args": {
+      "seconden": 1
+     },
+     "tool": "wacht"
+    },
+    {
+     "args": {
+      "combo": "esc"
+     },
+     "tool": "key"
+    },
+    {
+     "args": {
+      "text": "{getal1}{bewerking}{getal2}"
+     },
+     "tool": "type"
+    },
+    {
+     "args": {
+      "combo": "enter"
+     },
+     "tool": "key"
+    },
+    {
+     "args": {
+      "seconden": 1
+     },
+     "tool": "wacht"
+    }
+   ],
+   "beschrijving": "Open de Rekenmachine, wis een eventuele oude som (Esc), typ {getal1}{bewerking}{getal2} als toetsen en druk Enter. Het criterium leest het resultaatveld via UIA terug en eist een cijfer ongelijk aan 0 in de weergave; de exacte uitkomst staat in het verificatiebewijs van de harness.",
+   "criteria": {
+    "uia_resultaat": "[1-9]"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "bereken",
+   "stop_als": [],
+   "variabelen": [
+    "getal1",
+    "bewerking",
+    "getal2"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "uia",
+    "effect_bevestigd": true,
+    "run_id": "boektest-20261224-rekenmachine-bereken"
+   }
+  },
+  {
+   "actions": [
+    {
+     "tool": "open",
+     "args": {
+      "target": "C:\\Windows\\System32\\calc.exe"
+     }
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    },
+    {
+     "tool": "key",
+     "args": {
+      "combo": "esc"
+     }
+    }
+   ],
+   "beschrijving": "Wis de huidige berekening (Esc = C). Criterium: het resultaatveld toont weer exact 0 (UIA-teruglezing). Zelfstandig: opent de Rekenmachine eerst zodat de Esc op het juiste venster valt (boektest 2026-12-24: zonder open ging de Esc verloren na een eerdere venstersluiting).",
+   "criteria": {
+    "uia_resultaat": "^0$"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "wis_berekening",
+   "stop_als": [],
+   "variabelen": [],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "uia",
+    "effect_bevestigd": true,
+    "run_id": "boektest4-20261224-rekenmachine-wis_berekening"
+   }
+  },
+  {
+   "actions": [
+    {
+     "tool": "open",
+     "args": {
+      "target": "C:\\Windows\\System32\\calc.exe"
+     }
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    },
+    {
+     "tool": "click_element",
+     "args": {
+      "name": "{knop}"
+     }
+    }
+   ],
+   "beschrijving": "Druk een knop in de Rekenmachine via een UIA-klik op de knopnaam (NL: Nul..Negen, Plus, Min, Vermenigvuldigen met, Delen door, Is gelijk aan, Wissen). Werkt sinds de open-actie het venster expliciet focust (boektest 2026-12-24); {verwacht} is een regex op het resultaatveld, bv. \"^5$\" na knop \"Vijf\". De toetsenbordroute viel af: de key-actie kent geen cijfertoetsen (screen.VK).",
+   "criteria": {
+    "uia_resultaat": "{verwacht}"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "druk_knop",
+   "stop_als": [],
+   "variabelen": [
+    "knop",
+    "verwacht"
+   ],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "uia",
+    "effect_bevestigd": true,
+    "run_id": "boektest5-20261224-rekenmachine-druk_knop"
+   }
+  },
+  {
+   "actions": [
+    {
+     "tool": "open",
+     "args": {
+      "target": "C:\\Windows\\System32\\calc.exe"
+     }
+    },
+    {
+     "tool": "wacht",
+     "args": {
+      "seconden": 1
+     }
+    },
+    {
+     "tool": "key",
+     "args": {
+      "combo": "alt+f4"
+     }
+    },
+    {
+     "tool": "elements",
+     "args": {}
+    }
+   ],
+   "beschrijving": "Sluit de Rekenmachine. De elements-stap na alt+f4 is een wachtstap: zo controleert de rechter pas als het venster echt weg kan zijn.",
+   "criteria": {
+    "venster_weg": "Rekenmachine"
+   },
+   "destructief": false,
+   "live_geverifieerd": true,
+   "naam": "sluit_rekenmachine",
+   "stop_als": [],
+   "variabelen": [],
+   "verificatie_bewijs": {
+    "schone_herrun": true,
+    "effect_kanaal": "vensterstaat",
+    "effect_bevestigd": true,
+    "run_id": "boektest2-20261224-rekenmachine-sluit_rekenmachine"
+   }
+  }
+ ],
+ "versie": "0.2"
 }

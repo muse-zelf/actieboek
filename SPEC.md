@@ -235,4 +235,9 @@ prints them — honesty gaps are reported, not hidden.
   without evidence. Backward compatible: every valid v1.0 book stays
   valid, and the 23 published example books validate unchanged (22
   warnings name the claims still owing evidence).
+- **2026-12-24 (books update, format unchanged):** the desktop books
+  (kladblok, verkenner, rekenmachine) were re-verified in a night run and
+  now carry `verificatie_bewijs` records. Current count across the 23
+  books: 56 operations, 30 `live_geverifieerd`, 11 with evidence records,
+  19 warnings remaining for pre-v1.1 claims.
 - **v1.0.0 (2026-12-23):** first publication, 23 example books.
